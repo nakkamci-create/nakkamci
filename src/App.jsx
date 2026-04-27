@@ -26,7 +26,8 @@ import {
   Loader2,
   Share2,
   Copy,
-  Trash2
+  Trash2,
+  Star
 } from 'lucide-react';
 
 // Firebase Configuration (User provided)
@@ -273,9 +274,14 @@ const App = () => {
               amISelected ? 'bg-pink-100 shadow-inner border-pink-100' : 'hover:bg-pink-50 bg-white border-pink-100'}
           `}
         >
-          <span className={`text-sm font-bold ${isFilteredOut ? 'text-gray-300' : amISelected ? 'text-pink-600' : 'text-gray-400'}`}>
-            {d}
-          </span>
+          <div className="flex justify-between items-start">
+            <span className={`text-sm font-bold ${isFilteredOut ? 'text-gray-300' : amISelected ? 'text-pink-600' : 'text-gray-400'}`}>
+              {d}
+            </span>
+            {usersAtDate.length >= 2 && !isFilteredOut && (
+              <Star size={14} className="text-yellow-400 fill-yellow-400 drop-shadow-sm animate-pulse" />
+            )}
+          </div>
           <div className="mt-1 space-y-1 overflow-y-auto h-[calc(100%-1.5rem)] no-scrollbar">
             {usersAtDate.map((name, idx) => {
               const isTagFilteredOut = selectedUserFilter && name !== selectedUserFilter;
@@ -438,6 +444,10 @@ const App = () => {
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-pink-100 border border-pink-200 rounded"></div>
                 <span>내가 선택한 날짜</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Star size={14} className="text-yellow-400 fill-yellow-400" />
+                <span>2명 이상</span>
               </div>
             </div>
             <p className="text-[10px] md:text-xs text-pink-400 font-bold flex items-center gap-1 bg-pink-50 px-3 py-1.5 rounded-full">
